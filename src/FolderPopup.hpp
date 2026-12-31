@@ -4,7 +4,7 @@
 #include "ItemNode.hpp"
 #include "LevelViewLayer.hpp"
 
-class FolderPopup : public Popup, public ItemCellDelegate, public CreateFolderDelegate, public TextInputDelegate, public LevelViewLayerDelegate {
+class FolderPopup : public Popup, public ItemCellDelegate, public CreateFolderDelegate, public LevelViewLayerDelegate {
 
 private:
 
@@ -67,7 +67,7 @@ private:
     int m_movingFrom = 0;
 
     bool init() override;
-    void textChanged(CCTextInputNode*) override;
+    void textChanged();
     void keyDown(cocos2d::enumKeyCodes, double) override;
     void onClose(CCObject*) override;
 

@@ -171,7 +171,9 @@ bool FolderPopup::init() {
 	m_searchInput->setPosition({330, 226});
     m_searchInput->setAnchorPoint({1, 0.5f});
 	m_searchInput->setScale(0.675f);
-	m_searchInput->getInputNode()->setDelegate(this);
+	m_searchInput->setCallback([this](const std::string& str) {
+		this->textChanged();
+	});
 
 	m_mainLayer->addChild(m_searchInput);
 
@@ -296,7 +298,7 @@ bool FolderPopup::init() {
 void FolderPopup::onCancelSearch(CCObject*) {
 	m_searchInput->setString("");
 
-	textChanged(nullptr);
+	textChanged();
 }
 
 void FolderPopup::onCancelMove(CCObject*) {
@@ -325,7 +327,7 @@ void FolderPopup::onReset(CCObject*) {
 	);
 }
 
-void FolderPopup::textChanged(CCTextInputNode*) {
+void FolderPopup::textChanged() {
 	m_search = m_searchInput->getString();
 	m_searchOff->setVisible(!m_search.empty());
 	

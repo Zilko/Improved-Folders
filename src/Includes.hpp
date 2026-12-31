@@ -2,7 +2,7 @@
 
 using namespace geode::prelude;
 
-#include <cvolton.level-id-api/include/EditorIDs.hpp>
+#include <cvolton.level-id-api/EditorIDs.hpp>
 
 const std::unordered_map<int, int> orbsForDifficulty = {
     {1, 0},

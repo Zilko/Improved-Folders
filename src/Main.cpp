@@ -16,7 +16,7 @@ $on_mod(Loaded) {
 
 class $modify(SetFolderPopup) {
     
-    static SetFolderPopup* create(int value, bool isCreated, gd::string title) {
+    static SetFolderPopup* create(int value, bool isCreated, std::string title) {
         SetFolderPopup* ret = SetFolderPopup::create(value, isCreated, title);
 
         if (Mod::get()->getSettingValue<bool>("disable")) return ret;
@@ -60,7 +60,7 @@ class $modify(EditLevelLayer) {
 
 class $modify(LevelBrowserLayer) {
     
-    gd::string getSearchTitle() {
+    std::string getSearchTitle() {
         std::string ret = LevelBrowserLayer::getSearchTitle();
 
         if (Mod::get()->getSettingValue<bool>("disable")) return ret;

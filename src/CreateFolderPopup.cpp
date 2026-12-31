@@ -20,7 +20,7 @@ bool CreateFolderPopup::init() {
     setTitle("Create Folder");
 
     m_input = TextInput::create(170, "Name", "bigFont.fnt");
-    m_input->getInputNode()->setMaxLabelLength(60);
+    m_input->setMaxCharCount(60);
     m_input->setPosition({m_size.width / 2, 74});
 
     m_mainLayer->addChild(m_input);
