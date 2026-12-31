@@ -31,6 +31,7 @@ jobs:
           upload: true
           sdk: 'v6.2.0'
           export-pdb: true
+          bindings: Zilko/bindings
           build-config: ${{ matrix.config.target == 'win' && 'RelWithDebInfo' || 'Release' }}
 
   merge:
